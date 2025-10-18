@@ -176,6 +176,19 @@ def api_earnings():
     return jsonify(earnings_data)
 
 if __name__ == '__main__':
+    # Create DB tables if needed
     with app.app_context():
         db.create_all()
-    app.run(debug=True)
+
+    # Determine debug mode from environment – default to False in production
+    # Recommended: run with a production WSGI server (gunicorn/uwsgi) and
+    # set FLASK_ENV=production or ensure environment variable FLASK_DEBUG is not set to '1'.
+    flask_debug = os.environ.get('FLASK_DEBUG')
+    flask_env = os.environ.get('FLASK_ENV')
+    debug = False
+    if flask_debug is not None:
+        debug = flask_debug.lower() in ('1', 'true', 'yes')
+    elif flask_env is not None:
+        debug = flask_env.lower() != 'production'
+
+    app.run(debug=debug)

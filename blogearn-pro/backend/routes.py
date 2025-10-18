@@ -1,5 +1,7 @@
 from flask import render_template, request, jsonify, session, redirect, url_for, flash
 from werkzeug.security import generate_password_hash, check_password_hash
+from werkzeug.utils import secure_filename
+import os
 from .models import User, Blog, Earning, Comment, db
 from .monetization import MonetizationEngine
 
@@ -31,10 +33,27 @@ def init_routes(app):
             return redirect(url_for('login'))
         
         if request.method == 'POST':
-            title = request.form['title']
-            content = request.form['content']
-            excerpt = request.form['excerpt']
-            tags = request.form['tags']
+            import bleach
+            
+            # Configure bleach with allowed tags and attributes
+            allowed_tags = [
+                'p', 'br', 'strong', 'em', 'u', 'h1', 'h2', 'h3', 'h4', 'h5', 'h6',
+                'ul', 'ol', 'li', 'blockquote', 'code', 'pre', 'hr', 'a', 'img'
+            ]
+            allowed_attributes = {
+                'a': ['href', 'title', 'target'],
+                'img': ['src', 'alt', 'title', 'width', 'height']
+            }
+            
+            title = bleach.clean(request.form['title'], tags=[], strip=True)
+            content = bleach.clean(
+                request.form['content'],
+                tags=allowed_tags,
+                attributes=allowed_attributes,
+                strip=True
+            )
+            excerpt = bleach.clean(request.form['excerpt'], tags=[], strip=True)
+            tags = bleach.clean(request.form['tags'], tags=[], strip=True)
             
             new_blog = Blog(
                 title=title,

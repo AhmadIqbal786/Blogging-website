@@ -7,3 +7,4 @@ Flask-WTF==1.1.1
 Pillow==10.0.0
 Flask-Mail==0.9.1
 PyJWT==2.8.0
+bleach==6.0.0

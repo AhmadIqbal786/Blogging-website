@@ -4,6 +4,6 @@
 <article style="background:white; padding:1.5rem; border-radius:8px; margin-top:1rem">
     <h1>{{ blog.title }}</h1>
     <p style="color:#666">By {{ blog.author.username }} | {{ blog.created_at.strftime('%b %d, %Y') }} | Views: {{ blog.views }}</p>
-    <div style="margin-top:1rem">{{ blog.content|safe }}</div>
+    <div style="margin-top:1rem">{{ blog.content }}</div>
 </article>
 {% endblock %}
