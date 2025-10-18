@@ -1,0 +1,126 @@
+{% extends 'base.html' %}
+{% block title %}BlogEarn Pro - Start Earning from Your Writing{% endblock %}
+
+{% block content %}
+<section class="hero">
+    <div class="container">
+        <h1>Start Earning Money from Your Passion for Writing</h1>
+        <p>Create amazing blog content and generate multiple income streams through ads, affiliate marketing, and sponsored content.</p>
+        <div class="hero-buttons">
+            <a href="{{ url_for('register') }}" class="btn btn-primary">Start Blogging Now</a>
+            <a href="#features" class="btn btn-secondary">Learn More</a>
+        </div>
+        <div class="hero-stats">
+            <div class="stat">
+                <span class="stat-number">10K+</span>
+                <span class="stat-label">Active Writers</span>
+            </div>
+            <div class="stat">
+                <span class="stat-number">$2M+</span>
+                <span class="stat-label">Earned by Writers</span>
+            </div>
+            <div class="stat">
+                <span class="stat-number">100K+</span>
+                <span class="stat-label">Monthly Readers</span>
+            </div>
+        </div>
+    </div>
+</section>
+
+<section id="features" class="features">
+    <div class="container">
+        <h2>Why Choose BlogEarn Pro?</h2>
+        <div class="features-grid">
+            <div class="feature-card">
+                <div class="feature-icon">💰</div>
+                <h3>Multiple Income Streams</h3>
+                <p>Earn through ads, affiliate marketing, sponsored posts, and reader donations</p>
+            </div>
+            <div class="feature-card">
+                <div class="feature-icon">📊</div>
+                <h3>Advanced Analytics</h3>
+                <p>Track your earnings, traffic sources, and reader engagement in real-time</p>
+            </div>
+            <div class="feature-card">
+                <div class="feature-icon">🎨</div>
+                <h3>Beautiful Design</h3>
+                <p>Professional themes that help convert readers into revenue</p>
+            </div>
+            <div class="feature-card">
+                <div class="feature-icon">🚀</div>
+                <h3>SEO Optimized</h3>
+                <p>Built-in tools to help your content rank higher in search results</p>
+            </div>
+        </div>
+    </div>
+</section>
+
+<section class="latest-posts">
+    <div class="container">
+        <h2>Latest Blog Posts</h2>
+        <div class="blogs-grid">
+            {% for blog in blogs %}
+            <div class="blog-card">
+                {% if blog.featured_image %}
+                <img src="{{ url_for('static', filename='uploads/' + blog.featured_image) }}" alt="{{ blog.title }}">
+                {% endif %}
+                <div class="blog-content">
+                    <div class="blog-meta">
+                        <span>By {{ blog.author.username }}</span>
+                        <span>{{ blog.created_at.strftime('%b %d, %Y') }}</span>
+                    </div>
+                    <h3>{{ blog.title }}</h3>
+                    <p>{{ blog.excerpt }}</p>
+                    <a href="{{ url_for('blog_post', blog_id=blog.id) }}" class="btn btn-primary">Read More</a>
+                </div>
+            </div>
+            {% else %}
+            <div class="no-posts">
+                <h3>Be the First to Share Your Story</h3>
+                <p>No blog posts yet. Start your writing journey today!</p>
+                <a href="{{ url_for('create_blog') }}" class="btn btn-primary">Write Your First Post</a>
+            </div>
+            {% endfor %}
+        </div>
+    </div>
+</section>
+
+<section class="cta">
+    <div class="container">
+        <h2>Ready to Start Your Blogging Journey?</h2>
+        <p>Join thousands of writers who are already earning money doing what they love.</p>
+        <div class="cta-buttons">
+            <a href="{{ url_for('register') }}" class="btn btn-primary">Get Started Now</a>
+            <a href="{{ url_for('pricing') }}" class="btn btn-secondary">View Pricing</a>
+        </div>
+    </div>
+</section>
+{% endblock %}
+
+{% block scripts %}
+<script>
+document.addEventListener('DOMContentLoaded', function() {
+    // Smooth scrolling for anchor links
+    document.querySelectorAll('a[href^="#"]').forEach(anchor => {
+        anchor.addEventListener('click', function (e) {
+            e.preventDefault();
+            document.querySelector(this.getAttribute('href')).scrollIntoView({
+                behavior: 'smooth'
+            });
+        });
+    });
+
+    // Simple animation for stats
+    const stats = document.querySelectorAll('.stat-number');
+    stats.forEach(stat => {
+        const finalValue = stat.innerText;
+        let startValue = '0';
+        stat.innerText = startValue;
+        
+        setTimeout(() => {
+            stat.innerText = finalValue;
+        }, 500);
+    });
+});
+</script>
+{% endblock %}

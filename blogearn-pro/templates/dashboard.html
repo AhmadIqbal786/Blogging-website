@@ -1,0 +1,50 @@
+{% extends 'base.html' %}
+{% block title %}Dashboard - BlogEarn Pro{% endblock %}
+{% block content %}
+<div class="dashboard-layout">
+    <aside class="dashboard-sidebar">
+        <h2 class="sidebar-title">Menu</h2>
+        <ul class="sidebar-menu">
+            <li><a href="{{ url_for('dashboard') }}">Dashboard</a></li>
+            <li><a href="{{ url_for('create_blog') }}">Write New Blog</a></li>
+            <li><a href="{{ url_for('earnings') }}">Earnings</a></li>
+            <li><a href="{{ url_for('logout') }}">Logout</a></li>
+        </ul>
+    </aside>
+    <main class="dashboard-main">
+        <h1 class="dashboard-title">Welcome, {{ user.username }}!</h1>
+        <div class="dashboard-cards">
+            <div class="dashboard-card">
+                <span class="card-label">Total Blogs</span>
+                <span class="card-value">{{ blogs|length }}</span>
+            </div>
+            <div class="dashboard-card">
+                <span class="card-label">Total Earnings</span>
+                <span class="card-value">${{ "%.2f"|format(earnings) }}</span>
+            </div>
+            <div class="dashboard-card">
+                <span class="card-label">Total Views</span>
+                <span class="card-value">{{ blogs|map(attribute='views')|sum }}</span>
+            </div>
+        </div>
+
+        <section class="dashboard-blogs">
+            <h2 class="section-title">Recent Blogs</h2>
+            {% for b in blogs[-5:] %}
+            <div class="blog-summary-card">
+                <h3>{{ b.title }}</h3>
+                <div class="blog-summary-meta">
+                    <span>Views: {{ b.views }}</span>
+                    <span>Created: {{ b.created_at.strftime('%Y-%m-%d') }}</span>
+                </div>
+                <a href="{{ url_for('blog_post', blog_id=b.id) }}" class="btn btn-secondary">View</a>
+            </div>
+            {% else %}
+            <div class="no-blogs">
+                <p>No blogs yet. <a href="{{ url_for('create_blog') }}">Write your first blog!</a></p>
+            </div>
+            {% endfor %}
+        </section>
+    </main>
+</div>
+{% endblock %}

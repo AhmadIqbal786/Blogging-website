@@ -1,0 +1,12 @@
+{% extends 'base.html' %}
+{% block title %}Create Blog - BlogEarn Pro{% endblock %}
+{% block content %}
+<h1>Create a New Blog</h1>
+<form method="post" action="/create-blog" style="display:grid; gap:.5rem; margin-top:1rem">
+    <input name="title" placeholder="Title" required style="padding:.6rem">
+    <input name="excerpt" placeholder="Short excerpt" style="padding:.6rem">
+    <input name="tags" placeholder="tags,comma,separated" style="padding:.6rem">
+    <textarea name="content" placeholder="Write your content here" rows="10" style="padding:.6rem"></textarea>
+    <button class="btn-primary" type="submit">Publish</button>
+</form>
+{% endblock %}
